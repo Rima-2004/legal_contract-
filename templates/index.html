@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Legal Contract Explainer & Risk Annotator</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+
+        background:
+          linear-gradient(rgba(11, 44, 77, 0.78), rgba(11, 44, 77, 0.78)),
+          url("/static/court_bg.avif") no-repeat center center fixed;
+
+        background-size: cover;
+      }
+
+      header {
+        text-align: center;
+        padding: 35px 20px;
+        font-family: "Playfair Display", serif;
+        color: #f5d27a;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 34px;
+      }
+
+      header p {
+        margin-top: 10px;
+        font-size: 15px;
+        color: #f0e6c8;
+      }
+
+      .container {
+        max-width: 1150px;
+        margin: auto;
+        padding: 30px;
+      }
+
+      .input-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 14px;
+        padding: 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .input-card h3 {
+        margin-top: 0;
+        font-size: 22px;
+        color: #123b63;
+      }
+
+      textarea {
+        width: 100%;
+        height: 170px;
+        padding: 14px;
+        border-radius: 8px;
+        border: 1px solid #bbb;
+        font-size: 15px;
+        resize: none;
+      }
+
+      button {
+        margin-top: 18px;
+        padding: 14px 34px;
+        background: linear-gradient(90deg, #123b63, #0b2c4d);
+        color: #f5d27a;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .footer-links {
+        margin-top: 18px;
+        text-align: right;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        font-weight: 700;
+        color: #123b63;
+      }
+
+      .results-title {
+        color: white;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 32px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.98);
+        margin-top: 30px;
+        padding: 26px;
+        border-radius: 14px;
+        border-left: 8px solid #123b63;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      }
+
+      .card p {
+        margin: 10px 0;
+        line-height: 1.7;
+      }
+
+      .risk-high {
+        background: #f8d7da;
+        color: #842029;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 700;
+        display: inline-block;
+      }
+
+      .risk-medium {
+        background: #fff3cd;
+        color: #664d03;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 700;
+        display: inline-block;
+      }
+
+      .risk-low {
+        background: #d1e7dd;
+        color: #0f5132;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 700;
+        display: inline-block;
+      }
+
+      .download-box {
+        text-align: center;
+        margin-top: 35px;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-bottom: 20px;
+        color: #e0e0e0;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>⚖️ Legal Contract Explainer & Risk Annotator</h1>
+      <p>AI-powered legal understanding for safer decisions</p>
+    </header>
+
+    <div class="container">
+      <div class="input-card">
+        <h3>📜 Enter or Upload Legal Contract</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+          <textarea
+            name="manual_text"
+            placeholder="Paste or write the legal contract text here..."
+          ></textarea>
+
+          <p><b>OR</b></p>
+
+          <input type="file" name="file" accept=".pdf,.txt" />
+
+          <br />
+
+          <button type="submit">⚖️ Analyze Contract</button>
+        </form>
+
+        <div class="footer-links">
+          <a href="/chatbot">🤖 Open Legal Chatbot</a>
+        </div>
+      </div>
+
+      {% if results %}
+
+      <h2 class="results-title">📑 Analysis Results</h2>
+
+      {% for item in results %}
+
+      <div class="card">
+        <p>
+          <b>Clause:</b><br />
+          {{ item.clause }}
+        </p>
+
+        <p>
+          <b>Explanation:</b><br />
+          {{ item.explanation }}
+        </p>
+
+        <p>
+          <b>Comparison:</b><br />
+          {{ item.comparison }}
+        </p>
+
+        {% if item.risk == "High Risk" %}
+
+        <span class="risk-high"> 🔴 High Risk </span>
+
+        {% elif item.risk == "Medium Risk" %}
+
+        <span class="risk-medium"> 🟡 Medium Risk </span>
+
+        {% else %}
+
+        <span class="risk-low"> 🟢 Low Risk </span>
+
+        {% endif %}
+      </div>
+
+      {% endfor %} {% endif %} {% if report_ready %}
+
+      <div class="download-box">
+        <a href="/download_report">
+          <button>📥 Download Court-Style Report</button>
+        </a>
+      </div>
+
+      {% endif %}
+    </div>
+
+    <footer>© 2026 Legal Contract Explainer | AI & NLP Academic Project</footer>
+
+    <script>
+      window.onload = function () {
+        const resultCard = document.querySelector(".card");
+
+        if (resultCard) {
+          resultCard.scrollIntoView({
+            behavior: "smooth",
+          });
+        }
+      };
+    </script>
+  </body>
+</html>

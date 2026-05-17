@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Legal Contract Chatbot</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(
+            rgba(11, 44, 77, 0.75),
+            rgba(11, 44, 77, 0.75)
+          ),
+          url("/static/court_bg.avif") no-repeat center center fixed;
+        background-size: cover;
+        animation: bgZoom 25s ease-in-out infinite alternate;
+      }
+
+      @keyframes bgZoom {
+        from {
+          background-size: 100%;
+        }
+        to {
+          background-size: 110%;
+        }
+      }
+
+      header {
+        background: rgba(0, 0, 0, 0.4);
+        color: #f5d27a;
+        padding: 25px;
+        text-align: center;
+        font-family: "Playfair Display", serif;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: auto;
+        padding: 30px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .chat-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        animation: fadeUp 0.8s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .chat-card input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      .chat-card button {
+        margin-top: 15px;
+        padding: 12px 26px;
+        background: linear-gradient(90deg, #123b63, #0b2c4d);
+        color: #f5d27a;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+
+      .answer-box {
+        margin-top: 20px;
+        padding: 18px;
+        background: #eef3ff;
+        border-left: 5px solid #123b63;
+        border-radius: 6px;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #123b63;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>⚖️ Legal Contract Chatbot</h1>
+      <p>Ask legal questions and get instant AI responses</p>
+    </header>
+
+    <div class="container">
+      <div class="chat-card">
+        <h3>🤖 Ask Your Legal Question</h3>
+
+        <form method="POST">
+          <input
+            type="text"
+            name="question"
+            placeholder="Example: What is a termination clause?"
+            required
+          />
+          <button type="submit">Ask</button>
+        </form>
+
+        {% if answer %}
+        <div class="answer-box">
+          <b>AI Answer:</b><br />
+          {{ answer }}
+        </div>
+        {% endif %}
+
+        <a href="/" class="back-link">⬅ Back to Contract Analyzer</a>
+      </div>
+    </div>
+  </body>
+</html>

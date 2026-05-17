@@ -1,0 +1,6 @@
+Flask
+PyMuPDF
+reportlab
+groq
+python-dotenv
+gunicorn
